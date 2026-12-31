@@ -62,7 +62,7 @@ def main():
     (RESULT_DIR / "dataset_summary.txt").write_text(text + "\n")
     print(text)
 
-    fig, axes = plt.subplots(2, 4, figsize=(10, 5.4))
+    fig, axes = plt.subplots(2, 4, figsize=(10, 6.2))
     picks = [
         (0.0, "mono"),
         (0.33, "mono"),
