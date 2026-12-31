@@ -72,7 +72,7 @@ def differences(draws):
         gap = draws[first] - draws[second]
         row = {"models": first + " - " + second}
         for key in ("accuracy", "recall", "f1"):
-            row[key] = "%+.3f (%+.3f to %+.3f)" % (
+            row[key] = "%+.3f (%+.3f, %+.3f)" % (
                 gap[key].median(),
                 gap[key].quantile(0.025),
                 gap[key].quantile(0.975),

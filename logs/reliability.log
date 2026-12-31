@@ -54,10 +54,10 @@ precision 0.603 (0.452-0.740) 0.710 (0.562-0.831) 0.730 (0.568-0.865)
 
 Difference between two models, all folds together
 
-                   models                  accuracy                    recall                        f1
-  resnet50 - mobilenet_v2 +0.009 (-0.021 to +0.031) +0.002 (-0.032 to +0.042) +0.011 (-0.022 to +0.041)
-    resnet50 - custom_cnn +0.076 (+0.003 to +0.141) +0.111 (+0.034 to +0.202) +0.120 (+0.039 to +0.201)
-mobilenet_v2 - custom_cnn +0.068 (-0.005 to +0.128) +0.108 (+0.027 to +0.197) +0.109 (+0.029 to +0.187)
+                   models                accuracy                  recall                      f1
+  resnet50 - mobilenet_v2 +0.009 (-0.021, +0.031) +0.002 (-0.032, +0.042) +0.011 (-0.022, +0.041)
+    resnet50 - custom_cnn +0.076 (+0.003, +0.141) +0.111 (+0.034, +0.202) +0.120 (+0.039, +0.201)
+mobilenet_v2 - custom_cnn +0.068 (-0.005, +0.128) +0.108 (+0.027, +0.197) +0.109 (+0.029, +0.187)
 
 Mistakes, all folds together
 
