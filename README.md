@@ -9,7 +9,7 @@ maintenance.
 This repository is my individual project for IMJ41203 Artificial
 Intelligence, Assignment 2 (Deep Learning for Real-World Applications).
 
-- Live dashboard: (link will be added after deployment)
+- Live dashboard: https://solar-cell-defect-classifier-sqcn6jvonqzgakkappldh2k.streamlit.app/
 - Case: image classification
 - Models compared: Custom CNN (from scratch), MobileNetV2 and ResNet50
   (ImageNet transfer learning)
