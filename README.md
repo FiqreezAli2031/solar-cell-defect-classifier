@@ -45,6 +45,13 @@ ResNet50 has the best average on every metric and was selected. Its lead over
 MobileNetV2 is small and could be chance, so MobileNetV2 is the better choice when
 speed or file size matters more.
 
+### Second test on Google Colab
+
+The run in `notebooks/colab_run_module_split.ipynb` was made before the saved split
+was reused. It has a different set of 7 unseen test modules (414 cells). ResNet50
+reached 78.7% accuracy, MobileNetV2 75.9% and the custom CNN 59.4%. MobileNetV2 found
+the most defects (69 of 116).
+
 ### Effect of data leakage
 
 A first version used a random split, where all 394 test cells shared a module with
@@ -80,7 +87,9 @@ This avoids data leakage, because cells of the same module look alike.
 | Test | 7 | 304 | 112 | 416 |
 
 The split uses `StratifiedGroupKFold` with seed 42 and is saved in
-`data/splits.csv`. `src/split_check.py` confirms that no module is shared.
+`data/splits.csv`. `src/split_check.py` confirms that no module is shared. The
+saved split is reused when it exists, because scikit-learn versions divide the
+modules differently with the same seed.
 
 ### Getting the data
 
@@ -111,8 +120,8 @@ src/error_analysis.py  test accuracy by module type and defect probability,
 src/cross_validate.py  5-fold cross-validation with whole modules kept together
 src/reliability.py     confidence intervals and threshold check
 src/gradcam.py         Grad-CAM heat maps (used by the dashboard and the report)
-notebooks/             Google Colab notebook for training and testing, and the
-                       saved Colab run on the first random split
+notebooks/             Google Colab notebook for training and testing, and two
+                       saved Colab runs (random split and module split)
 tests/                 automated checks for the split, models and dashboard
 models/                trained weights (.pt) for the three models
 results/               metrics tables, reports and figures
@@ -120,7 +129,7 @@ results/random_split/  results of the first random split, kept for comparison
 logs/                  training and evaluation logs
 examples/              unseen test cells and a sample video for the dashboard
 .streamlit/config.toml dashboard theme
-data/splits.csv        train / validation / test split
+data/splits.csv        saved train / validation / test split and folds
 ```
 
 ## How to run

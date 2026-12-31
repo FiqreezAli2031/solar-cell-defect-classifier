@@ -9,6 +9,30 @@ from sklearn.model_selection import StratifiedGroupKFold
 from common import CLASS_NAMES, DATA_DIR, RESULT_DIR, SEED, SPLIT_FILE
 
 PARTS = 7
+FOLDS = 5
+
+
+def module_parts(frame, strata, count):
+    splitter = StratifiedGroupKFold(count, shuffle=True, random_state=SEED)
+    return [i for _, i in splitter.split(frame, strata, frame["module"])]
+
+
+def assign_sets(frame):
+    if SPLIT_FILE.exists():
+        saved = pd.read_csv(SPLIT_FILE)[["path", "split", "fold"]]
+        splits = frame.merge(saved, on="path", validate="1:1")
+        assert len(splits) == len(frame)
+        return splits.sort_values("path").reset_index(drop=True)
+    strata = frame["label"].astype(str) + "_" + frame["cell_type"]
+    parts = module_parts(frame, strata, PARTS)
+    frame = frame.assign(split="train")
+    frame.loc[parts[0], "split"] = "test"
+    frame.loc[parts[1], "split"] = "val"
+    splits = frame.sort_values("path").reset_index(drop=True)
+    splits["fold"] = -1
+    for fold, rows in enumerate(module_parts(splits, splits["label"], FOLDS)):
+        splits.loc[rows, "fold"] = fold
+    return splits
 
 
 def main():
@@ -22,14 +46,8 @@ def main():
     frame["proba"] = frame["proba"].round(2)
     frame["label"] = (frame["proba"] >= 0.5).astype(int)
     frame["class_name"] = frame["label"].map(dict(enumerate(CLASS_NAMES)))
-    strata = frame["label"].astype(str) + "_" + frame["cell_type"]
 
-    splitter = StratifiedGroupKFold(PARTS, shuffle=True, random_state=SEED)
-    parts = [i for _, i in splitter.split(frame, strata, frame["module"])]
-    frame["split"] = "train"
-    frame.loc[parts[0], "split"] = "test"
-    frame.loc[parts[1], "split"] = "val"
-    splits = frame.sort_values("path").reset_index(drop=True)
+    splits = assign_sets(frame)
     splits.to_csv(SPLIT_FILE, index=False)
 
     lines = ["Total images: %d" % len(frame), ""]

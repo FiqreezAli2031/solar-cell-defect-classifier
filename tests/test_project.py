@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from common import CLASS_NAMES, SPLIT_FILE, eval_transform
-from cross_validate import FOLDS, make_folds
+from cross_validate import make_folds
 from models import MODEL_NAMES, build_model
+from prepare_data import FOLDS, assign_sets
 
 
 @pytest.fixture(scope="module")
@@ -43,6 +44,12 @@ def test_examples_come_from_the_test_set():
     frame = pd.read_csv(ROOT / "examples" / "labels.csv")
     splits = pd.read_csv(SPLIT_FILE).set_index("path")["split"]
     assert set(splits[frame["path"]]) == {"test"}
+
+
+def test_saved_split_is_reused():
+    saved = pd.read_csv(SPLIT_FILE)
+    frame = saved.drop(columns=["split", "fold"]).sample(frac=1, random_state=1)
+    pd.testing.assert_frame_equal(assign_sets(frame), saved)
 
 
 def test_modules_stay_in_one_fold():

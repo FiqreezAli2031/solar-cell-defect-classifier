@@ -6,12 +6,10 @@ import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
-from sklearn.model_selection import StratifiedGroupKFold
 from torch.utils.data import DataLoader, TensorDataset
 
 from common import (
     RESULT_DIR,
-    SEED,
     SPLIT_FILE,
     CellDataset,
     eval_transform,
@@ -20,20 +18,14 @@ from common import (
 )
 from evaluate import predict
 from models import MODEL_NAMES, build_model
+from prepare_data import FOLDS
 from train import BATCH_SIZE, SETTINGS, run_epoch
 
-FOLDS = 5
 WORKERS = 2
 
 
 def make_folds():
-    frame = pd.read_csv(SPLIT_FILE).drop(columns="split")
-    splitter = StratifiedGroupKFold(FOLDS, shuffle=True, random_state=SEED)
-    frame["fold"] = -1
-    parts = splitter.split(frame, frame["label"], frame["module"])
-    for fold, (_, test_idx) in enumerate(parts):
-        frame.loc[test_idx, "fold"] = fold
-    return frame
+    return pd.read_csv(SPLIT_FILE).drop(columns="split")
 
 
 def train_loader_for(frame):
