@@ -49,7 +49,7 @@ speed or file size matters more.
 
 The run in `notebooks/colab_run_module_split.ipynb` was made before the saved split
 was reused. It has a different set of 7 unseen test modules (414 cells). ResNet50
-reached 78.7% accuracy, MobileNetV2 75.9% and the custom CNN 59.4%. MobileNetV2 found
+reached 78.7% accuracy, MobileNetV2 75.8% and the custom CNN 59.4%. MobileNetV2 found
 the most defects (69 of 116).
 
 ### Effect of data leakage
