@@ -23,20 +23,14 @@ from models import MODEL_NAMES, build_model
 from train import BATCH_SIZE, SETTINGS, run_epoch
 
 FOLDS = 5
-BLOCK_SIZE = 60
 WORKERS = 2
 
 
 def make_folds():
     frame = pd.read_csv(SPLIT_FILE).drop(columns="split")
-    run = (frame["cell_type"] != frame["cell_type"].shift()).cumsum()
-    position = frame.groupby(run).cumcount()
-    frame["block"] = pd.factorize(
-        run.astype(str) + "_" + (position // BLOCK_SIZE).astype(str)
-    )[0]
     splitter = StratifiedGroupKFold(FOLDS, shuffle=True, random_state=SEED)
     frame["fold"] = -1
-    parts = splitter.split(frame, frame["label"], frame["block"])
+    parts = splitter.split(frame, frame["label"], frame["module"])
     for fold, (_, test_idx) in enumerate(parts):
         frame.loc[test_idx, "fold"] = fold
     return frame

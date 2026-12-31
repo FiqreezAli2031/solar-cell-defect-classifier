@@ -164,7 +164,7 @@ def main():
             np.arange(len(metrics)) + (i - 1) * width, values, width, label=name
         )
     ax.set_xticks(np.arange(len(metrics)), metrics)
-    ax.set_ylim(0.5, 1.12)
+    ax.set_ylim(0, 1.15)
     ax.set_title("Test set metrics")
     ax.legend(loc="upper left", ncol=3)
     ax.grid(axis="y", alpha=0.3)

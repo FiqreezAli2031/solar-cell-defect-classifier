@@ -1,30 +1,40 @@
-mobilenet_v2 epoch 01  train loss 0.5208 acc 0.7288  val loss 0.3913 acc 0.8147 f1 0.7420
-mobilenet_v2 epoch 02  train loss 0.4545 acc 0.7778  val loss 0.4031 acc 0.8325 f1 0.7250
-mobilenet_v2 epoch 03  train loss 0.4312 acc 0.8105  val loss 0.4129 acc 0.7868 f1 0.7103
-mobilenet_v2 epoch 04  train loss 0.4016 acc 0.8094  val loss 0.3693 acc 0.7843 f1 0.7195
-mobilenet_v2 epoch 05  train loss 0.3890 acc 0.8371  val loss 0.3480 acc 0.8503 f1 0.7807
-mobilenet_v2 epoch 06  train loss 0.3547 acc 0.8371  val loss 0.3395 acc 0.8832 f1 0.8130
-mobilenet_v2 epoch 07  train loss 0.3501 acc 0.8562  val loss 0.3483 acc 0.8731 f1 0.7934
-mobilenet_v2 epoch 08  train loss 0.3591 acc 0.8508  val loss 0.3651 acc 0.8325 f1 0.7537
-mobilenet_v2 epoch 09  train loss 0.3275 acc 0.8638  val loss 0.3456 acc 0.8706 f1 0.8046
-mobilenet_v2 epoch 10  train loss 0.3285 acc 0.8698  val loss 0.3373 acc 0.8731 f1 0.7984
-mobilenet_v2 epoch 11  train loss 0.3060 acc 0.8698  val loss 0.3531 acc 0.8655 f1 0.7922
-mobilenet_v2 epoch 12  train loss 0.2842 acc 0.8873  val loss 0.3615 acc 0.8553 f1 0.7747
-mobilenet_v2 epoch 13  train loss 0.2728 acc 0.8905  val loss 0.3674 acc 0.8807 f1 0.8097
-mobilenet_v2 epoch 14  train loss 0.2710 acc 0.8851  val loss 0.3405 acc 0.8579 f1 0.7863
-mobilenet_v2 epoch 15  train loss 0.2520 acc 0.9031  val loss 0.3856 acc 0.8477 f1 0.7727
-mobilenet_v2 epoch 16  train loss 0.2646 acc 0.8987  val loss 0.3398 acc 0.8731 f1 0.8106
-mobilenet_v2 epoch 17  train loss 0.2424 acc 0.9074  val loss 0.3434 acc 0.8731 f1 0.8047
-mobilenet_v2 epoch 18  train loss 0.2520 acc 0.8943  val loss 0.3399 acc 0.8579 f1 0.7895
-Early stopping at epoch 18
+mobilenet_v2 epoch 01  train loss 0.5261 acc 0.7374  val loss 0.4786 acc 0.7467 f1 0.7361
+mobilenet_v2 epoch 02  train loss 0.4303 acc 0.8061  val loss 0.6827 acc 0.8233 f1 0.7337
+mobilenet_v2 epoch 03  train loss 0.3922 acc 0.8260  val loss 0.3372 acc 0.8667 f1 0.8261
+mobilenet_v2 epoch 04  train loss 0.3818 acc 0.8370  val loss 0.3481 acc 0.8733 f1 0.8430
+mobilenet_v2 epoch 05  train loss 0.3756 acc 0.8391  val loss 0.3587 acc 0.8767 f1 0.8426
+mobilenet_v2 epoch 06  train loss 0.3277 acc 0.8601  val loss 0.3417 acc 0.8733 f1 0.8273
+mobilenet_v2 epoch 07  train loss 0.3265 acc 0.8721  val loss 0.3173 acc 0.8433 f1 0.8127
+mobilenet_v2 epoch 08  train loss 0.3009 acc 0.8779  val loss 0.3337 acc 0.8633 f1 0.8210
+mobilenet_v2 epoch 09  train loss 0.2974 acc 0.8868  val loss 0.2941 acc 0.8667 f1 0.8361
+mobilenet_v2 epoch 10  train loss 0.3035 acc 0.8842  val loss 0.3635 acc 0.8633 f1 0.8225
+mobilenet_v2 epoch 11  train loss 0.2818 acc 0.8873  val loss 0.3126 acc 0.8567 f1 0.8273
+mobilenet_v2 epoch 12  train loss 0.2777 acc 0.8884  val loss 0.3483 acc 0.8433 f1 0.8157
+mobilenet_v2 epoch 13  train loss 0.2655 acc 0.9015  val loss 0.2871 acc 0.8667 f1 0.8347
+mobilenet_v2 epoch 14  train loss 0.2611 acc 0.8852  val loss 0.2933 acc 0.8633 f1 0.8327
+mobilenet_v2 epoch 15  train loss 0.2385 acc 0.9140  val loss 0.4112 acc 0.8733 f1 0.8480
+mobilenet_v2 epoch 16  train loss 0.2221 acc 0.9177  val loss 0.3351 acc 0.8833 f1 0.8560
+mobilenet_v2 epoch 17  train loss 0.2378 acc 0.9067  val loss 0.3980 acc 0.8733 f1 0.8403
+mobilenet_v2 epoch 18  train loss 0.2165 acc 0.9140  val loss 0.3530 acc 0.8700 f1 0.8408
+mobilenet_v2 epoch 19  train loss 0.1925 acc 0.9240  val loss 0.3764 acc 0.8733 f1 0.8443
+mobilenet_v2 epoch 20  train loss 0.1979 acc 0.9319  val loss 0.3619 acc 0.8700 f1 0.8382
+mobilenet_v2 epoch 21  train loss 0.1860 acc 0.9350  val loss 0.3533 acc 0.8667 f1 0.8333
+mobilenet_v2 epoch 22  train loss 0.1750 acc 0.9308  val loss 0.3396 acc 0.8800 f1 0.8487
+mobilenet_v2 epoch 23  train loss 0.1719 acc 0.9382  val loss 0.3528 acc 0.8800 f1 0.8525
+mobilenet_v2 epoch 24  train loss 0.1757 acc 0.9382  val loss 0.3785 acc 0.8633 f1 0.8285
+mobilenet_v2 epoch 25  train loss 0.1601 acc 0.9350  val loss 0.3907 acc 0.8700 f1 0.8408
+mobilenet_v2 epoch 26  train loss 0.1629 acc 0.9366  val loss 0.3879 acc 0.8733 f1 0.8417
+mobilenet_v2 epoch 27  train loss 0.1654 acc 0.9455  val loss 0.4021 acc 0.8667 f1 0.8374
+mobilenet_v2 epoch 28  train loss 0.1566 acc 0.9355  val loss 0.4049 acc 0.8700 f1 0.8382
+Early stopping at epoch 28
 {
   "model": "mobilenet_v2",
   "lr": 0.0003,
   "batch_size": 32,
   "max_epochs": 30,
-  "epochs_run": 18,
-  "best_epoch": 6,
-  "best_val_f1": 0.8130081300813008,
-  "train_time_s": 231.3,
+  "epochs_run": 28,
+  "best_epoch": 16,
+  "best_val_f1": 0.8559670781893004,
+  "train_time_s": 173.5,
   "device": "NVIDIA GeForce RTX 3060 Laptop GPU"
 }

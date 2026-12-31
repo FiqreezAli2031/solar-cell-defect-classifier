@@ -3,23 +3,30 @@ Total images: 2624
 Defect probability by cell type
 cell_type  mono  poly   All
 proba                      
-0.0         588   920  1508
-0.33        117   178   295
+0.0         647   861  1508
+0.33        118   177   295
 0.67         56    50   106
 1.0         313   402   715
-All        1074  1550  2624
+All        1134  1490  2624
 
 Binary class by cell type
 cell_type   mono  poly   All
 class_name                  
 defective    369   452   821
-functional   705  1098  1803
-All         1074  1550  2624
+functional   765  1038  1803
+All         1134  1490  2624
 
 Images per split and class
 class_name  defective  functional   All
 split                                  
-test              123         271   394
-train             574        1262  1836
-val               124         270   394
+test              112         304   416
+train             591        1317  1908
+val               118         182   300
 All               821        1803  2624
+
+Solar modules per split
+       modules  images
+split                 
+test         7     416
+train       32    1908
+val          5     300

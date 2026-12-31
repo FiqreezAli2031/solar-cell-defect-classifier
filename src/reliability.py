@@ -1,7 +1,6 @@
 import numpy as np
 import pandas as pd
 import torch
-from scipy.stats import binomtest
 from sklearn.metrics import (
     accuracy_score,
     confusion_matrix,
@@ -38,43 +37,76 @@ def scores(y, proba, threshold=0.5):
     }
 
 
-def confidence_intervals(test):
+def module_samples(frame):
     rng = np.random.default_rng(SEED)
-    y = test["label"].to_numpy()
-    samples = [rng.integers(0, len(y), len(y)) for _ in range(BOOTSTRAPS)]
-    rows = []
+    cells = list(frame.groupby("module").indices.values())
+    for _ in range(BOOTSTRAPS):
+        picks = rng.integers(0, len(cells), len(cells))
+        yield np.concatenate([cells[i] for i in picks])
+
+
+def confidence_intervals(frame):
+    y = frame["label"].to_numpy()
+    samples = [i for i in module_samples(frame) if 0 < y[i].sum() < len(i)]
+    draws, rows = {}, []
     for name in MODEL_NAMES:
-        proba = test["proba_" + name].to_numpy()
+        proba = frame["proba_" + name].to_numpy()
         point = scores(y, proba)
-        draws = pd.DataFrame([scores(y[i], proba[i]) for i in samples])
-        low, high = draws.quantile(0.025), draws.quantile(0.975)
+        draws[name] = pd.DataFrame([scores(y[i], proba[i]) for i in samples])
+        low, high = draws[name].quantile(0.025), draws[name].quantile(0.975)
         row = {"model": name}
         for key, value in point.items():
             row[key] = "%.3f (%.3f-%.3f)" % (value, low[key], high[key])
         rows.append(row)
     table = pd.DataFrame(rows).set_index("model").T
-    return table.rename_axis("metric").reset_index()
+    return table.rename_axis("metric").reset_index(), draws
 
 
-def mcnemar(test):
-    y = test["label"].to_numpy()
-    right = {
-        n: (test["proba_" + n].to_numpy() >= 0.5) == (y == 1)
-        for n in MODEL_NAMES
-    }
+def differences(draws):
     rows = []
-    for a, b in [(2, 1), (2, 0), (1, 0)]:
-        first, second = MODEL_NAMES[a], MODEL_NAMES[b]
-        only_first = int((right[first] & ~right[second]).sum())
-        only_second = int((~right[first] & right[second]).sum())
-        p = binomtest(only_first, only_first + only_second).pvalue
+    for first, second in [
+        ("resnet50", "mobilenet_v2"),
+        ("resnet50", "custom_cnn"),
+        ("mobilenet_v2", "custom_cnn"),
+    ]:
+        gap = draws[first] - draws[second]
+        row = {"models": first + " - " + second}
+        for key in ("accuracy", "recall", "f1"):
+            row[key] = "%+.3f (%+.3f to %+.3f)" % (
+                gap[key].median(),
+                gap[key].quantile(0.025),
+                gap[key].quantile(0.975),
+            )
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def pooled_predictions():
+    frame = None
+    for name in MODEL_NAMES:
+        paths = (RESULT_DIR / "cross_validation").glob(name + "_fold*.csv")
+        part = pd.concat(pd.read_csv(path) for path in sorted(paths))
+        part = part.rename(columns={"defect_proba": "proba_" + name})
+        if frame is None:
+            frame = part.drop(columns="model")
+        else:
+            columns = ["path", "proba_" + name]
+            frame = frame.merge(part[columns], on="path", validate="1:1")
+    return frame.reset_index(drop=True)
+
+
+def mistakes(frame):
+    y = frame["label"].to_numpy()
+    rows = []
+    for name in MODEL_NAMES:
+        reject = frame["proba_" + name].to_numpy() >= 0.5
         rows.append(
             {
-                "model A": first,
-                "model B": second,
-                "only A correct": only_first,
-                "only B correct": only_second,
-                "p value": "%.2g" % p,
+                "model": name,
+                "cells": len(y),
+                "defective": int(y.sum()),
+                "missed defects": int(((y == 1) & ~reject).sum()),
+                "false alarms": int(((y == 0) & reject).sum()),
             }
         )
     return pd.DataFrame(rows)
@@ -137,17 +169,24 @@ def cross_validation():
 def main():
     test = pd.read_csv(RESULT_DIR / "test_predictions.csv")
     folds, summary = cross_validation()
+    pooled = pooled_predictions()
+    test_table, _ = confidence_intervals(test)
+    pooled_table, draws = confidence_intervals(pooled)
     parts = [
-        "Test set metrics with 95% bootstrap confidence intervals",
-        confidence_intervals(test),
-        "McNemar exact test on the test set predictions",
-        mcnemar(test),
+        "Test set metrics with 95% confidence intervals (modules resampled)",
+        test_table,
         "Decision threshold tuned on the validation set, test set results",
         tune_threshold(test),
         "5-fold cross-validation, mean +/- standard deviation",
         summary,
         "5-fold cross-validation, each fold",
         folds,
+        "All folds together with 95% confidence intervals (modules resampled)",
+        pooled_table,
+        "Difference between two models, all folds together",
+        differences(draws),
+        "Mistakes, all folds together",
+        mistakes(pooled),
     ]
     text = "\n\n".join(
         p if isinstance(p, str) else p.to_string(index=False) for p in parts

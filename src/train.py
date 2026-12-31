@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 import time
 
 import matplotlib
@@ -30,6 +31,7 @@ SETTINGS = {
     "resnet50": {"lr": 1e-4, "epochs": 30, "patience": 12},
 }
 BATCH_SIZE = 32
+WORKERS = min(4, os.cpu_count() or 1)
 
 
 def run_epoch(model, loader, criterion, device, optimizer=None, scaler=None):
@@ -74,6 +76,8 @@ def main():
         CellDataset(train_df, train_transform()),
         batch_size=BATCH_SIZE,
         shuffle=True,
+        num_workers=WORKERS,
+        persistent_workers=True,
     )
     val_loader = DataLoader(
         CellDataset(val_df, eval_transform()), batch_size=BATCH_SIZE

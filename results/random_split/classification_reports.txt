@@ -1,0 +1,50 @@
+============================================================
+custom_cnn
+============================================================
+              precision    recall  f1-score   support
+
+  functional     0.8459    0.8303    0.8380       271
+   defective     0.6406    0.6667    0.6534       123
+
+    accuracy                         0.7792       394
+   macro avg     0.7432    0.7485    0.7457       394
+weighted avg     0.7818    0.7792    0.7804       394
+
+Confusion matrix (rows = true, columns = predicted)
+            functional  defective
+functional         225         46
+defective           41         82
+
+============================================================
+mobilenet_v2
+============================================================
+              precision    recall  f1-score   support
+
+  functional     0.9025    0.9225    0.9124       271
+   defective     0.8205    0.7805    0.8000       123
+
+    accuracy                         0.8782       394
+   macro avg     0.8615    0.8515    0.8562       394
+weighted avg     0.8769    0.8782    0.8773       394
+
+Confusion matrix (rows = true, columns = predicted)
+            functional  defective
+functional         250         21
+defective           27         96
+
+============================================================
+resnet50
+============================================================
+              precision    recall  f1-score   support
+
+  functional     0.9357    0.9668    0.9510       271
+   defective     0.9211    0.8537    0.8861       123
+
+    accuracy                         0.9315       394
+   macro avg     0.9284    0.9102    0.9185       394
+weighted avg     0.9311    0.9315    0.9307       394
+
+Confusion matrix (rows = true, columns = predicted)
+            functional  defective
+functional         262          9
+defective           18        105

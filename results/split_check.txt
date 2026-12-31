@@ -1,0 +1,8 @@
+Test cells whose module is also in the training set
+Random split: 394 of 394
+Module split: 0 of 416
+Cross-validation fold 1: 0 of 540, 9 modules
+Cross-validation fold 2: 0 of 540, 9 modules
+Cross-validation fold 3: 0 of 480, 8 modules
+Cross-validation fold 4: 0 of 540, 9 modules
+Cross-validation fold 5: 0 of 524, 9 modules

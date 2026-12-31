@@ -4,9 +4,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from PIL import Image
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedGroupKFold
 
 from common import CLASS_NAMES, DATA_DIR, RESULT_DIR, SEED, SPLIT_FILE
+
+PARTS = 7
 
 
 def main():
@@ -15,26 +17,19 @@ def main():
         DATA_DIR / "labels.csv",
         sep=r"\s+",
         header=None,
-        names=["path", "proba", "cell_type"],
+        names=["path", "proba", "cell_type", "module"],
     )
     frame["proba"] = frame["proba"].round(2)
     frame["label"] = (frame["proba"] >= 0.5).astype(int)
     frame["class_name"] = frame["label"].map(dict(enumerate(CLASS_NAMES)))
     strata = frame["label"].astype(str) + "_" + frame["cell_type"]
 
-    train, rest = train_test_split(
-        frame, test_size=0.30, stratify=strata, random_state=SEED
-    )
-    rest_strata = rest["label"].astype(str) + "_" + rest["cell_type"]
-    val, test = train_test_split(
-        rest, test_size=0.50, stratify=rest_strata, random_state=SEED
-    )
-    train = train.assign(split="train")
-    val = val.assign(split="val")
-    test = test.assign(split="test")
-    splits = (
-        pd.concat([train, val, test]).sort_values("path").reset_index(drop=True)
-    )
+    splitter = StratifiedGroupKFold(PARTS, shuffle=True, random_state=SEED)
+    parts = [i for _, i in splitter.split(frame, strata, frame["module"])]
+    frame["split"] = "train"
+    frame.loc[parts[0], "split"] = "test"
+    frame.loc[parts[1], "split"] = "val"
+    splits = frame.sort_values("path").reset_index(drop=True)
     splits.to_csv(SPLIT_FILE, index=False)
 
     lines = ["Total images: %d" % len(frame), ""]
@@ -57,6 +52,13 @@ def main():
         pd.crosstab(
             splits["split"], splits["class_name"], margins=True
         ).to_string()
+    )
+    lines.append("")
+    lines.append("Solar modules per split")
+    lines.append(
+        splits.groupby("split")["module"]
+        .agg(modules="nunique", images="size")
+        .to_string()
     )
     text = "\n".join(lines)
     (RESULT_DIR / "dataset_summary.txt").write_text(text + "\n")

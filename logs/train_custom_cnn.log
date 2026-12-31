@@ -1,53 +1,61 @@
-custom_cnn epoch 01  train loss 0.6821 acc 0.6656  val loss 0.5775 acc 0.7741 f1 0.5616
-custom_cnn epoch 02  train loss 0.6255 acc 0.7064  val loss 0.6575 acc 0.7437 f1 0.3221
-custom_cnn epoch 03  train loss 0.6164 acc 0.7277  val loss 0.5724 acc 0.7817 f1 0.5743
-custom_cnn epoch 04  train loss 0.5980 acc 0.7239  val loss 0.5787 acc 0.7919 f1 0.5941
-custom_cnn epoch 05  train loss 0.5995 acc 0.7124  val loss 0.5891 acc 0.7817 f1 0.5700
-custom_cnn epoch 06  train loss 0.5919 acc 0.7293  val loss 0.6436 acc 0.7513 f1 0.4235
-custom_cnn epoch 07  train loss 0.5883 acc 0.7249  val loss 0.5651 acc 0.7944 f1 0.6010
-custom_cnn epoch 08  train loss 0.5652 acc 0.7500  val loss 0.5442 acc 0.7995 f1 0.6359
-custom_cnn epoch 09  train loss 0.5761 acc 0.7271  val loss 0.5460 acc 0.7893 f1 0.6210
-custom_cnn epoch 10  train loss 0.5571 acc 0.7407  val loss 0.5395 acc 0.7741 f1 0.6337
-custom_cnn epoch 11  train loss 0.5671 acc 0.7407  val loss 0.5393 acc 0.7487 f1 0.6320
-custom_cnn epoch 12  train loss 0.5574 acc 0.7462  val loss 0.6126 acc 0.5888 f1 0.5668
-custom_cnn epoch 13  train loss 0.5627 acc 0.7418  val loss 0.6061 acc 0.6168 f1 0.5623
-custom_cnn epoch 14  train loss 0.5550 acc 0.7391  val loss 0.5245 acc 0.7157 f1 0.6267
-custom_cnn epoch 15  train loss 0.5435 acc 0.7500  val loss 0.5468 acc 0.7741 f1 0.6276
-custom_cnn epoch 16  train loss 0.5546 acc 0.7609  val loss 0.7439 acc 0.4188 f1 0.5199
-custom_cnn epoch 17  train loss 0.5382 acc 0.7358  val loss 0.5438 acc 0.7893 f1 0.6103
-custom_cnn epoch 18  train loss 0.5357 acc 0.7484  val loss 0.5895 acc 0.7614 f1 0.5524
-custom_cnn epoch 19  train loss 0.5488 acc 0.7413  val loss 0.6136 acc 0.6447 f1 0.5105
-custom_cnn epoch 20  train loss 0.5333 acc 0.7669  val loss 0.5307 acc 0.7360 f1 0.6338
-custom_cnn epoch 21  train loss 0.5270 acc 0.7516  val loss 0.4838 acc 0.7893 f1 0.6667
-custom_cnn epoch 22  train loss 0.5221 acc 0.7593  val loss 0.5335 acc 0.6650 f1 0.6095
-custom_cnn epoch 23  train loss 0.5343 acc 0.7620  val loss 0.5072 acc 0.7944 f1 0.6400
-custom_cnn epoch 24  train loss 0.5349 acc 0.7386  val loss 0.9366 acc 0.3528 f1 0.4930
-custom_cnn epoch 25  train loss 0.5393 acc 0.7598  val loss 0.5507 acc 0.6497 f1 0.6124
-custom_cnn epoch 26  train loss 0.5323 acc 0.7309  val loss 0.5502 acc 0.6650 f1 0.6071
-custom_cnn epoch 27  train loss 0.5352 acc 0.7549  val loss 0.5061 acc 0.8020 f1 0.6549
-custom_cnn epoch 28  train loss 0.5197 acc 0.7538  val loss 0.4758 acc 0.7741 f1 0.6537
-custom_cnn epoch 29  train loss 0.5247 acc 0.7691  val loss 0.8114 acc 0.4137 f1 0.5096
-custom_cnn epoch 30  train loss 0.5204 acc 0.7549  val loss 0.5525 acc 0.7970 f1 0.6396
-custom_cnn epoch 31  train loss 0.5103 acc 0.7674  val loss 0.4799 acc 0.7741 f1 0.6482
-custom_cnn epoch 32  train loss 0.5184 acc 0.7571  val loss 0.4974 acc 0.7284 f1 0.6492
-custom_cnn epoch 33  train loss 0.5116 acc 0.7565  val loss 0.4978 acc 0.7335 f1 0.6580
-custom_cnn epoch 34  train loss 0.5093 acc 0.7603  val loss 0.4653 acc 0.7716 f1 0.6429
-custom_cnn epoch 35  train loss 0.5007 acc 0.7593  val loss 0.5157 acc 0.6777 f1 0.6443
-custom_cnn epoch 36  train loss 0.5105 acc 0.7631  val loss 0.4738 acc 0.7741 f1 0.6590
-custom_cnn epoch 37  train loss 0.5034 acc 0.7723  val loss 0.5040 acc 0.7360 f1 0.6438
-custom_cnn epoch 38  train loss 0.5134 acc 0.7631  val loss 0.4976 acc 0.7234 f1 0.6472
-custom_cnn epoch 39  train loss 0.5005 acc 0.7751  val loss 0.5047 acc 0.7157 f1 0.6522
-custom_cnn epoch 40  train loss 0.5061 acc 0.7549  val loss 0.4879 acc 0.7944 f1 0.6524
-custom_cnn epoch 41  train loss 0.4945 acc 0.7783  val loss 0.5279 acc 0.6802 f1 0.6316
-Early stopping at epoch 41
+custom_cnn epoch 01  train loss 0.6553 acc 0.6646  val loss 0.6499 acc 0.7533 f1 0.7483
+custom_cnn epoch 02  train loss 0.6239 acc 0.7034  val loss 0.5572 acc 0.7833 f1 0.7719
+custom_cnn epoch 03  train loss 0.6153 acc 0.7117  val loss 0.6311 acc 0.7767 f1 0.7546
+custom_cnn epoch 04  train loss 0.6139 acc 0.7170  val loss 0.4768 acc 0.7900 f1 0.7529
+custom_cnn epoch 05  train loss 0.6201 acc 0.7159  val loss 0.4948 acc 0.7867 f1 0.7852
+custom_cnn epoch 06  train loss 0.5814 acc 0.7275  val loss 0.4779 acc 0.7900 f1 0.7742
+custom_cnn epoch 07  train loss 0.5868 acc 0.7222  val loss 0.4754 acc 0.8000 f1 0.7087
+custom_cnn epoch 08  train loss 0.5700 acc 0.7311  val loss 0.5487 acc 0.7433 f1 0.5333
+custom_cnn epoch 09  train loss 0.5872 acc 0.7479  val loss 0.4986 acc 0.7933 f1 0.7737
+custom_cnn epoch 10  train loss 0.5804 acc 0.7463  val loss 0.4269 acc 0.7900 f1 0.7675
+custom_cnn epoch 11  train loss 0.5541 acc 0.7547  val loss 0.4052 acc 0.7933 f1 0.7737
+custom_cnn epoch 12  train loss 0.5664 acc 0.7385  val loss 0.4638 acc 0.7767 f1 0.7729
+custom_cnn epoch 13  train loss 0.5647 acc 0.7416  val loss 0.5433 acc 0.7900 f1 0.7864
+custom_cnn epoch 14  train loss 0.5497 acc 0.7495  val loss 0.4298 acc 0.7900 f1 0.7805
+custom_cnn epoch 15  train loss 0.5522 acc 0.7484  val loss 0.4279 acc 0.7867 f1 0.7838
+custom_cnn epoch 16  train loss 0.5420 acc 0.7490  val loss 0.6135 acc 0.7867 f1 0.7730
+custom_cnn epoch 17  train loss 0.5455 acc 0.7694  val loss 0.4679 acc 0.7733 f1 0.7748
+custom_cnn epoch 18  train loss 0.5489 acc 0.7448  val loss 0.4398 acc 0.7833 f1 0.7510
+custom_cnn epoch 19  train loss 0.5581 acc 0.7437  val loss 0.4244 acc 0.7833 f1 0.7811
+custom_cnn epoch 20  train loss 0.5317 acc 0.7600  val loss 0.4473 acc 0.7900 f1 0.7879
+custom_cnn epoch 21  train loss 0.5330 acc 0.7400  val loss 0.3825 acc 0.7967 f1 0.7860
+custom_cnn epoch 22  train loss 0.5325 acc 0.7516  val loss 0.4157 acc 0.8333 f1 0.7807
+custom_cnn epoch 23  train loss 0.5308 acc 0.7731  val loss 0.3675 acc 0.7933 f1 0.7754
+custom_cnn epoch 24  train loss 0.5319 acc 0.7615  val loss 0.4416 acc 0.7800 f1 0.7724
+custom_cnn epoch 25  train loss 0.5297 acc 0.7621  val loss 0.4661 acc 0.7867 f1 0.6981
+custom_cnn epoch 26  train loss 0.5120 acc 0.7731  val loss 0.3955 acc 0.7833 f1 0.7619
+custom_cnn epoch 27  train loss 0.5145 acc 0.7605  val loss 0.4079 acc 0.7900 f1 0.7820
+custom_cnn epoch 28  train loss 0.5080 acc 0.7715  val loss 0.4565 acc 0.7900 f1 0.7805
+custom_cnn epoch 29  train loss 0.5175 acc 0.7699  val loss 0.3726 acc 0.8267 f1 0.8015
+custom_cnn epoch 30  train loss 0.5181 acc 0.7610  val loss 0.4862 acc 0.7933 f1 0.7891
+custom_cnn epoch 31  train loss 0.5234 acc 0.7725  val loss 0.4034 acc 0.7733 f1 0.7687
+custom_cnn epoch 32  train loss 0.5114 acc 0.7636  val loss 0.5516 acc 0.7767 f1 0.7789
+custom_cnn epoch 33  train loss 0.5035 acc 0.7835  val loss 0.4016 acc 0.7933 f1 0.7905
+custom_cnn epoch 34  train loss 0.5062 acc 0.7668  val loss 0.3612 acc 0.7900 f1 0.7758
+custom_cnn epoch 35  train loss 0.4905 acc 0.7925  val loss 0.3740 acc 0.7967 f1 0.7829
+custom_cnn epoch 36  train loss 0.5026 acc 0.7757  val loss 0.3994 acc 0.7800 f1 0.7815
+custom_cnn epoch 37  train loss 0.5027 acc 0.7652  val loss 0.3658 acc 0.8200 f1 0.7692
+custom_cnn epoch 38  train loss 0.4965 acc 0.7794  val loss 0.3808 acc 0.7833 f1 0.7751
+custom_cnn epoch 39  train loss 0.5006 acc 0.7835  val loss 0.3754 acc 0.7833 f1 0.7766
+custom_cnn epoch 40  train loss 0.4896 acc 0.7809  val loss 0.3958 acc 0.7733 f1 0.7748
+custom_cnn epoch 41  train loss 0.5019 acc 0.7778  val loss 0.3778 acc 0.7767 f1 0.7744
+custom_cnn epoch 42  train loss 0.4866 acc 0.7835  val loss 0.3562 acc 0.7867 f1 0.7823
+custom_cnn epoch 43  train loss 0.4865 acc 0.7867  val loss 0.3801 acc 0.8267 f1 0.8015
+custom_cnn epoch 44  train loss 0.4846 acc 0.7998  val loss 0.3496 acc 0.7933 f1 0.7817
+custom_cnn epoch 45  train loss 0.4642 acc 0.8003  val loss 0.3485 acc 0.7933 f1 0.7832
+custom_cnn epoch 46  train loss 0.4657 acc 0.8019  val loss 0.3563 acc 0.7767 f1 0.7698
+custom_cnn epoch 47  train loss 0.4717 acc 0.7814  val loss 0.3383 acc 0.8033 f1 0.7823
+custom_cnn epoch 48  train loss 0.4570 acc 0.8066  val loss 0.3472 acc 0.7967 f1 0.7814
+custom_cnn epoch 49  train loss 0.4540 acc 0.8003  val loss 0.3624 acc 0.7933 f1 0.7891
+Early stopping at epoch 49
 {
   "model": "custom_cnn",
   "lr": 0.001,
   "batch_size": 32,
   "max_epochs": 60,
-  "epochs_run": 41,
-  "best_epoch": 21,
-  "best_val_f1": 0.6666666666666666,
-  "train_time_s": 586.1,
+  "epochs_run": 49,
+  "best_epoch": 29,
+  "best_val_f1": 0.8015267175572519,
+  "train_time_s": 295.7,
   "device": "NVIDIA GeForce RTX 3060 Laptop GPU"
 }

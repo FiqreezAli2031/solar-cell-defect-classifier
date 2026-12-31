@@ -4,16 +4,16 @@ custom_cnn
 Accuracy by module type
            count  correct  accuracy
 cell_type                          
-mono         161      131    0.8137
-poly         233      176    0.7554
+mono         186      141    0.7581
+poly         230      189    0.8217
 
 Accuracy by original defect probability
        count  correct  accuracy
 proba                          
-0.00     228      192    0.8421
-0.33      43       33    0.7674
-0.67      16        3    0.1875
-1.00     107       79    0.7383
+0.00     239      237    0.9916
+0.33      65       58    0.8923
+0.67      41        6    0.1463
+1.00      71       29    0.4085
 
 ============================================================
 mobilenet_v2
@@ -21,16 +21,16 @@ mobilenet_v2
 Accuracy by module type
            count  correct  accuracy
 cell_type                          
-mono         161      143    0.8882
-poly         233      203    0.8712
+mono         186       89    0.4785
+poly         230      196    0.8522
 
 Accuracy by original defect probability
        count  correct  accuracy
 proba                          
-0.00     228      212    0.9298
-0.33      43       38    0.8837
-0.67      16       10    0.6250
-1.00     107       86    0.8037
+0.00     239      172    0.7197
+0.33      65       50    0.7692
+0.67      41       13    0.3171
+1.00      71       50    0.7042
 
 ============================================================
 resnet50
@@ -38,14 +38,31 @@ resnet50
 Accuracy by module type
            count  correct  accuracy
 cell_type                          
-mono         161      147    0.9130
-poly         233      220    0.9442
+mono         186       97    0.5215
+poly         230      198    0.8609
 
 Accuracy by original defect probability
        count  correct  accuracy
 proba                          
-0.00     228      220    0.9649
-0.33      43       42    0.9767
-0.67      16        8    0.5000
-1.00     107       97    0.9065
+0.00     239      187    0.7824
+0.33      65       52    0.8000
+0.67      41       11    0.2683
+1.00      71       45    0.6338
 
+============================================================
+Accuracy by test module (missed and false alarms: resnet50)
+============================================================
+ module type  cells  defective  custom_cnn  mobilenet_v2  resnet50  missed  false alarms
+      4 poly     60         40      0.6500        0.6000    0.6167      17             6
+     21 mono     54          7      0.8704        0.8333    0.9815       0             1
+     24 mono     60         34      0.4500        0.6333    0.5000      30             0
+     30 poly     50          2      0.9600        0.9600    0.9600       2             0
+     31 poly     60          9      0.9333        0.9500    0.9500       3             0
+     37 mono     72          6      0.9306        0.0833    0.1944       0            58
+     43 poly     60         14      0.7667        0.9167    0.9333       4             0
+
+Test results without module 37
+       model  cells  accuracy  precision  recall     f1  roc_auc
+  custom_cnn    344    0.7645     0.7907  0.3208 0.4564   0.7816
+mobilenet_v2    344    0.8110     0.7808  0.5377 0.6369   0.8435
+    resnet50    344    0.8169     0.8772  0.4717 0.6135   0.8642

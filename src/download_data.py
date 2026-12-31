@@ -5,7 +5,7 @@ import zipfile
 
 from common import DATA_DIR
 
-COMMIT = "9fbc5dab1232d19c65aa2d541eefd08b7683157d"
+COMMIT = "538405842901c8ab933e76aca7bd5c2892cadc60"
 URL = "https://github.com/zae-bayern/elpv-dataset/archive/" + COMMIT + ".zip"
 PREFIX = "elpv-dataset-" + COMMIT + "/src/elpv_dataset/data/"
 

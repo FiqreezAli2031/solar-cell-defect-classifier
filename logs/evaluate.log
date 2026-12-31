@@ -1,64 +1,64 @@
 Test set metrics (positive class = defective)
 
        model  accuracy  precision  recall     f1  macro_f1  roc_auc
-  custom_cnn    0.7792     0.6406  0.6667 0.6534    0.7457   0.8347
-mobilenet_v2    0.8782     0.8205  0.7805 0.8000    0.8562   0.9404
-    resnet50    0.9315     0.9211  0.8537 0.8861    0.9185   0.9713
+  custom_cnn    0.7933     0.7955  0.3125 0.4487    0.6607   0.7909
+mobilenet_v2    0.6851     0.4345  0.5625 0.4903    0.6312   0.7490
+    resnet50    0.7091     0.4628  0.5000 0.4807    0.6393   0.7771
 
 Model size, speed and training cost
 
        model  params_m  size_mb  gpu_ms  cpu_ms  best_epoch  epochs_run  train_time_s
-  custom_cnn      2.35     9.45    2.35   25.34          21          41         586.1
-mobilenet_v2      2.23     9.15    7.56   16.00           6          18         231.3
-    resnet50     23.51    94.37   10.44   68.83          25          30         520.9
+  custom_cnn      2.35     9.45    2.01   21.28          29          49         295.7
+mobilenet_v2      2.23     9.15    7.22   14.45          16          28         173.5
+    resnet50     23.51    94.37    8.34   44.47          11          23         195.2
 ============================================================
 custom_cnn
 ============================================================
               precision    recall  f1-score   support
 
-  functional     0.8459    0.8303    0.8380       271
-   defective     0.6406    0.6667    0.6534       123
+  functional     0.7930    0.9704    0.8728       304
+   defective     0.7955    0.3125    0.4487       112
 
-    accuracy                         0.7792       394
-   macro avg     0.7432    0.7485    0.7457       394
-weighted avg     0.7818    0.7792    0.7804       394
+    accuracy                         0.7933       416
+   macro avg     0.7942    0.6414    0.6607       416
+weighted avg     0.7937    0.7933    0.7586       416
 
 Confusion matrix (rows = true, columns = predicted)
             functional  defective
-functional         225         46
-defective           41         82
+functional         295          9
+defective           77         35
 
 ============================================================
 mobilenet_v2
 ============================================================
               precision    recall  f1-score   support
 
-  functional     0.9025    0.9225    0.9124       271
-   defective     0.8205    0.7805    0.8000       123
+  functional     0.8192    0.7303    0.7722       304
+   defective     0.4345    0.5625    0.4903       112
 
-    accuracy                         0.8782       394
-   macro avg     0.8615    0.8515    0.8562       394
-weighted avg     0.8769    0.8782    0.8773       394
+    accuracy                         0.6851       416
+   macro avg     0.6268    0.6464    0.6312       416
+weighted avg     0.7156    0.6851    0.6963       416
 
 Confusion matrix (rows = true, columns = predicted)
             functional  defective
-functional         250         21
-defective           27         96
+functional         222         82
+defective           49         63
 
 ============================================================
 resnet50
 ============================================================
               precision    recall  f1-score   support
 
-  functional     0.9357    0.9668    0.9510       271
-   defective     0.9211    0.8537    0.8861       123
+  functional     0.8102    0.7862    0.7980       304
+   defective     0.4628    0.5000    0.4807       112
 
-    accuracy                         0.9315       394
-   macro avg     0.9284    0.9102    0.9185       394
-weighted avg     0.9311    0.9315    0.9307       394
+    accuracy                         0.7091       416
+   macro avg     0.6365    0.6431    0.6393       416
+weighted avg     0.7166    0.7091    0.7126       416
 
 Confusion matrix (rows = true, columns = predicted)
             functional  defective
-functional         262          9
-defective           18        105
+functional         239         65
+defective           56         56
 

@@ -3,9 +3,9 @@
   "lr": 0.001,
   "batch_size": 32,
   "max_epochs": 60,
-  "epochs_run": 41,
-  "best_epoch": 21,
-  "best_val_f1": 0.6666666666666666,
-  "train_time_s": 586.1,
+  "epochs_run": 49,
+  "best_epoch": 29,
+  "best_val_f1": 0.8015267175572519,
+  "train_time_s": 295.7,
   "device": "NVIDIA GeForce RTX 3060 Laptop GPU"
 }
