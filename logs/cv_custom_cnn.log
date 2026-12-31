@@ -1,0 +1,5 @@
+custom_cnn fold 0  train 1664 val 480 test 480  best epoch 39 of 59  val f1 0.8011  time 512s
+custom_cnn fold 1  train 1604 val 540 test 480  best epoch 13 of 33  val f1 0.5698  time 314s
+custom_cnn fold 2  train 1544 val 540 test 540  best epoch 9 of 29  val f1 0.5141  time 250s
+custom_cnn fold 3  train 1500 val 584 test 540  best epoch 47 of 60  val f1 0.6375  time 596s
+custom_cnn fold 4  train 1560 val 480 test 584  best epoch 23 of 43  val f1 0.8217  time 427s

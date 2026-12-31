@@ -1,0 +1,5 @@
+resnet50 fold 0  train 1664 val 480 test 480  best epoch 18 of 30  val f1 0.8490  time 477s
+resnet50 fold 1  train 1604 val 540 test 480  best epoch 20 of 30  val f1 0.6250  time 438s
+resnet50 fold 2  train 1544 val 540 test 540  best epoch 25 of 30  val f1 0.6870  time 274s
+resnet50 fold 3  train 1500 val 584 test 540  best epoch 8 of 20  val f1 0.6841  time 410s
+resnet50 fold 4  train 1560 val 480 test 584  best epoch 19 of 30  val f1 0.8911  time 472s

@@ -1,0 +1,25 @@
+Total images: 2624
+
+Defect probability by cell type
+cell_type  mono  poly   All
+proba                      
+0.0         588   920  1508
+0.33        117   178   295
+0.67         56    50   106
+1.0         313   402   715
+All        1074  1550  2624
+
+Binary class by cell type
+cell_type   mono  poly   All
+class_name                  
+defective    369   452   821
+functional   705  1098  1803
+All         1074  1550  2624
+
+Images per split and class
+class_name  defective  functional   All
+split                                  
+test              123         271   394
+train             574        1262  1836
+val               124         270   394
+All               821        1803  2624

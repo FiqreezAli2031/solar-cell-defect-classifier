@@ -1,0 +1,13 @@
+Test set metrics (positive class = defective)
+
+       model  accuracy  precision  recall     f1  macro_f1  roc_auc
+  custom_cnn    0.7792     0.6406  0.6667 0.6534    0.7457   0.8347
+mobilenet_v2    0.8782     0.8205  0.7805 0.8000    0.8562   0.9404
+    resnet50    0.9315     0.9211  0.8537 0.8861    0.9185   0.9713
+
+Model size, speed and training cost
+
+       model  params_m  size_mb  gpu_ms  cpu_ms  best_epoch  epochs_run  train_time_s
+  custom_cnn      2.35     9.45    2.35   25.34          21          41         586.1
+mobilenet_v2      2.23     9.15    7.56   16.00           6          18         231.3
+    resnet50     23.51    94.37   10.44   68.83          25          30         520.9

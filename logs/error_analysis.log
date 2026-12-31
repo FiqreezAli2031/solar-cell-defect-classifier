@@ -1,0 +1,51 @@
+============================================================
+custom_cnn
+============================================================
+Accuracy by module type
+           count  correct  accuracy
+cell_type                          
+mono         161      131    0.8137
+poly         233      176    0.7554
+
+Accuracy by original defect probability
+       count  correct  accuracy
+proba                          
+0.00     228      192    0.8421
+0.33      43       33    0.7674
+0.67      16        3    0.1875
+1.00     107       79    0.7383
+
+============================================================
+mobilenet_v2
+============================================================
+Accuracy by module type
+           count  correct  accuracy
+cell_type                          
+mono         161      143    0.8882
+poly         233      203    0.8712
+
+Accuracy by original defect probability
+       count  correct  accuracy
+proba                          
+0.00     228      212    0.9298
+0.33      43       38    0.8837
+0.67      16       10    0.6250
+1.00     107       86    0.8037
+
+============================================================
+resnet50
+============================================================
+Accuracy by module type
+           count  correct  accuracy
+cell_type                          
+mono         161      147    0.9130
+poly         233      220    0.9442
+
+Accuracy by original defect probability
+       count  correct  accuracy
+proba                          
+0.00     228      220    0.9649
+0.33      43       42    0.9767
+0.67      16        8    0.5000
+1.00     107       97    0.9065
+

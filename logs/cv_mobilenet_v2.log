@@ -1,0 +1,5 @@
+mobilenet_v2 fold 0  train 1664 val 480 test 480  best epoch 8 of 20  val f1 0.8634  time 185s
+mobilenet_v2 fold 1  train 1604 val 540 test 480  best epoch 10 of 22  val f1 0.6494  time 196s
+mobilenet_v2 fold 2  train 1544 val 540 test 540  best epoch 19 of 30  val f1 0.7500  time 231s
+mobilenet_v2 fold 3  train 1500 val 584 test 540  best epoch 30 of 30  val f1 0.6767  time 229s
+mobilenet_v2 fold 4  train 1560 val 480 test 584  best epoch 13 of 25  val f1 0.9067  time 213s

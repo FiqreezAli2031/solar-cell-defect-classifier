@@ -1,0 +1,18 @@
+Modules in the dataset: 44
+Cells with a changed module type: 60
+
+Test cells whose module is also in the training set
+First split: 394 of 394
+Fold 1: 60 of 480
+Fold 2: 66 of 480
+Fold 3: 116 of 540
+Fold 4: 66 of 540
+Fold 5: 104 of 584
+All folds: 412 of 2624
+
+Cross-validation results on cells from modules that were not used
+for training or early stopping, all folds together
+       model  cells  accuracy  precision  recall     f1  roc_auc
+  custom_cnn   2072    0.6848     0.5547  0.6137 0.5827   0.7203
+mobilenet_v2   2072    0.8369     0.8336  0.6810 0.7496   0.8711
+    resnet50   2072    0.8340     0.7912  0.7295 0.7591   0.8624
